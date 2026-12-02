@@ -1,0 +1,43 @@
+{
+  "name": "Saathi",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Saathi", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "postAttachCommand": "test -f .env.local || echo 'Tip: add your keys as Codespaces secrets, or copy .env.example to .env.local'",
+  "secrets": {
+    "DATABASE_URL": { "description": "Neon Postgres connection string" },
+    "BETTER_AUTH_SECRET": { "description": "openssl rand -base64 32" },
+    "GITHUB_CLIENT_ID": { "description": "GitHub OAuth app client id" },
+    "GITHUB_CLIENT_SECRET": { "description": "GitHub OAuth app client secret" },
+    "GROQ_API_KEY": { "description": "https://console.groq.com/keys" },
+    "GOOGLE_GENERATIVE_AI_API_KEY": { "description": "https://aistudio.google.com/apikey" },
+    "QDRANT_URL": { "description": "Qdrant Cloud cluster URL (US region)" },
+    "QDRANT_API_KEY": { "description": "Qdrant Cloud API key" },
+    "UPSTASH_REDIS_REST_URL": { "description": "Upstash Redis REST URL" },
+    "UPSTASH_REDIS_REST_TOKEN": { "description": "Upstash Redis REST token" },
+    "TAVILY_API_KEY": { "description": "https://app.tavily.com" },
+    "SARVAM_API_KEY": { "description": "Optional: https://dashboard.sarvam.ai" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "vitest.explorer"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "typescript.tsdk": "node_modules/typescript/lib"
+      }
+    }
+  }
+}

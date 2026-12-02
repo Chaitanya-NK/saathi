@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+/*
+ * Design tokens. Components use only these semantic names (bg-paper, text-ink, border-line ...),
+ * so a theme change happens here and nowhere else.
+ */
+:root {
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --sand: #f4f1ec;
+  --sand-strong: #efebe4;
+  --line: #e7e3dc;
+  --line-strong: #dcd6cc;
+  --ink: #1c1b19;
+  --ink-soft: #3d3a35;
+  --muted: #6b6760;
+  --accent: #b4530a;
+  --accent-strong: #8a3f07;
+  --accent-soft: #fbe9da;
+  --accent-line: #f1c9a6;
+  --info: #245a91;
+  --success: #2e6b3d;
+  --danger: #a32d2d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --surface: #1f1e1b;
+    --sand: #1b1a18;
+    --sand-strong: #2a2824;
+    --line: #2f2d29;
+    --line-strong: #3a3733;
+    --ink: #f4f1ec;
+    --ink-soft: #d6d1c8;
+    --muted: #a8a299;
+    --accent: #e0782a;
+    --accent-strong: #f3b27a;
+    --accent-soft: #3a2414;
+    --accent-line: #5a3519;
+    --info: #85b7eb;
+    --success: #7fc28f;
+    --danger: #f09595;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
